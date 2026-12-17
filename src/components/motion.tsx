@@ -271,7 +271,7 @@ export function ScrollWords({ text, className }: { text: string; className?: str
 }
 
 function Word({ progress, range, children }: { progress: MotionValue<number>; range: [number, number]; children: string }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
+  const opacity = useTransform(progress, (v) => 0.16 + 0.84 * Math.min(1, Math.max(0, (v - range[0]) / (range[1] - range[0]))));
   return (
     <>
       <motion.span style={{ opacity }}>{children}</motion.span>{' '}

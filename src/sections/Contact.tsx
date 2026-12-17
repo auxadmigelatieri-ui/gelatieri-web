@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, Check, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react';
+import { PhotoBackdrop } from '../components/PhotoBackdrop';
 import { SectionHeading } from '../components/SectionHeading';
 import { Item, Reveal, Stagger } from '../components/motion';
 import { CONTACT, whatsappUrl } from '../content';
@@ -42,8 +43,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contacto" className="surface-dark section-y bg-cacao-deep">
-      <div className="container-x">
+    <section id="contacto" className="surface-dark section-y relative overflow-hidden bg-cacao">
+      <PhotoBackdrop src="tazon-2200.webp" srcSet="tazon-1200.webp 1200w, tazon-2200.webp 2200w" veil={0.6} />
+      <div className="container-x relative">
         <SectionHeading
           numeral="VII"
           label="Contacto"

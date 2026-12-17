@@ -4,6 +4,8 @@ export interface Flavor {
   italian: string;
   dot: string;
   image: string;
+  /** Botanical engraving in public/images/laminas */
+  lamina: string;
 }
 
 export interface SampleItem {

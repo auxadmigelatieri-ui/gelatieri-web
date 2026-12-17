@@ -122,6 +122,7 @@
   to { transform: translateX(-50%); }
 }
 .marquee-track { animation: marquee 70s linear infinite; }
+.marquee-slow { animation-duration: 90s; }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track { animation-play-state: paused; }
 }
@@ -412,6 +413,24 @@ select.input option { color: #241a14; }
   border: 1px solid var(--line);
   transform: rotate(45deg);
 }
+
+/* ---------- hero media: the photo melts into Cacao where the text sits ---------- */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.6) 24%, #000 42%);
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.6) 24%, #000 42%);
+}
+.hero-video {
+  -webkit-mask-image: linear-gradient(to bottom, #000 34%, transparent 84%);
+  mask-image: linear-gradient(to bottom, #000 34%, transparent 84%);
+}
+.hero-veil {
+  background: linear-gradient(to bottom, rgb(62 36 22 / 0.72), rgb(62 36 22 / 0.08) 24%, transparent 60%, rgb(62 36 22 / 0.45));
+}
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.09) translate3d(-1%, 1.2%, 0); }
+}
+.hero-drift { animation: hero-drift 26s ease-in-out infinite alternate; }
 
 /* ---------- scroll cue ---------- */
 @keyframes cue {

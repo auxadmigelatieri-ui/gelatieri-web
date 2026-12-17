@@ -30,7 +30,6 @@ export const HERO = {
     'Opciones sin azúcar',
     'Entrega en frío',
   ],
-  note: 'Atención directa desde nuestra fábrica en Azcapotzalco, Ciudad de México.',
   cards: [
     { label: '20 años de oficio', title: 'Desde 2006', text: 'Gelato con técnica italiana hecho en México' },
     { label: 'Entrega refrigerada', title: 'Siempre en frío', text: 'Entregas programadas en CDMX y envíos a toda la República' },
@@ -44,8 +43,7 @@ export const STORY = {
   statement:
     'En 2006, casi todos los restaurantes de la Ciudad de México servían helado lleno de aire, con saborizantes y grasas vegetales. Abrimos una fábrica para hacer lo contrario.',
   body: [
-    'Elaboramos con el método del gelato: mezcla lenta, poco aire y una textura densa que se distingue al primer bocado. Lo producimos en Azcapotzalco y lo entregamos en frío, listo para servir.',
-    'Hoy abastecemos a cerca de 200 restaurantes, hoteles, cafeterías y marcas en todo el país.',
+    'Trabajamos con el método del gelato. Lo producimos en Azcapotzalco y lo entregamos en frío, listo para servir, en restaurantes, hoteles, cafeterías y marcas de todo el país.',
   ],
   stats: [
     { value: 20, label: 'Años elaborando gelato', suffix: '' },
@@ -71,6 +69,11 @@ export const STORY = {
       text: 'Recetas de la tradición heladera italiana con fruta de productores locales.',
     },
   ],
+} as const;
+
+export const OPENING = {
+  lines: ['Mezcla lenta', 'Poco aire', 'Textura densa'],
+  note: 'Se distingue al primer bocado.',
 } as const;
 
 export const PRODUCT_LINES = [
@@ -127,41 +130,6 @@ export const SERVICES = [
       ['Varios formatos', 'Vasquetas, litros, cubetas o vasos individuales.'],
     ],
     cta: 'quote',
-  },
-] as const;
-
-export const TESTIMONIALS = [
-  {
-    quote:
-      'El pistache y la stracciatella tienen una textura que mis comensales confunden con helado importado. Desde que trabajamos con Gelatieri, el postre es de lo más comentado de la carta.',
-    name: 'Chef Matteo V.',
-    role: 'Chef ejecutivo',
-    business: 'Trattoria di Roma · Polanco',
-    since: 2019,
-  },
-  {
-    quote:
-      'Llevamos más de cuatro años usando su vainilla y su fior di latte para el affogato. Las entregas llegan a tiempo y en perfecto estado.',
-    name: 'Sofía Morales',
-    role: 'Directora de Alimentos y Bebidas',
-    business: 'Grupo Botanica · Condesa',
-    since: 2020,
-  },
-  {
-    quote:
-      'Quería lanzar mi propia marca sin tener fábrica. Gelatieri desarrolló la receta, me asesoró con el etiquetado y me entrega las pintas listas para vender.',
-    name: 'Rodrigo Alarcón',
-    role: 'Fundador',
-    business: 'Nieve de Barrio · marca propia',
-    since: 2021,
-  },
-  {
-    quote:
-      'Antes teníamos nuestra propia máquina y era un problema constante. Con el suministro de Gelatieri eliminamos la merma y el margen del postre mejoró.',
-    name: 'Mauricio A.',
-    role: 'Gerente de operaciones',
-    business: 'Casona San Jerónimo · San Ángel',
-    since: 2017,
   },
 ] as const;
 

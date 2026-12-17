@@ -4,19 +4,21 @@ import { MessageCircle } from 'lucide-react';
 import { Intro } from './components/Intro';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { Ribbon } from './components/Ribbon';
 import { Footer } from './components/Footer';
 import { KitDialog } from './components/KitDialog';
 import { QuoteDialog } from './components/QuoteDialog';
 import { EASE } from './components/motion';
 import { Story } from './sections/Story';
 import { Services } from './sections/Services';
+import { Opening } from './sections/Opening';
 import { Flavors } from './sections/Flavors';
 import { Clients } from './sections/Clients';
 import { Quote } from './sections/Quote';
 import { Faq } from './sections/Faq';
 import { Contact } from './sections/Contact';
 import { MAX_SAMPLES } from './data/flavors';
-import { whatsappUrl } from './content';
+import { HERO, whatsappUrl } from './content';
 import { initSmoothScroll, lockScroll } from './lib/smoothScroll';
 import type { Flavor, SampleItem } from './types';
 
@@ -104,8 +106,10 @@ export default function App() {
 
       <main>
         <Hero play={heroPlay} onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
+        <Ribbon items={HERO.benefits} />
         <Story />
         <Services onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
+        <Opening />
         <Flavors kit={kit} onToggle={toggleFlavor} onOpenKit={() => setKitOpen(true)} />
         <Clients />
         <Quote />

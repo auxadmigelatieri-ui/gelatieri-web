@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Lamina } from '../components/Lamina';
 import { SectionHeading } from '../components/SectionHeading';
 import { EASE, Reveal } from '../components/motion';
 import { FAQS } from '../content';
@@ -53,8 +54,10 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="preguntas" className="surface-dark section-y bg-cacao">
-      <div className="container-x">
+    <section id="preguntas" className="surface-dark section-y relative overflow-hidden bg-cacao">
+      <Lamina name="cafe-panna" className="pointer-events-none absolute top-24 -left-[5%] hidden h-[820px] w-[460px] opacity-[0.16] lg:block" />
+      <Lamina name="cacao-panna" className="pointer-events-none absolute -right-[5%] bottom-16 hidden h-[820px] w-[460px] opacity-[0.16] lg:block" />
+      <div className="container-x relative">
         <SectionHeading numeral="VI" label="Preguntas" title={['Preguntas', 'frecuentes']} />
         <Reveal className="mx-auto mt-[clamp(56px,7vw,96px)] max-w-[880px]" y={32}>
           <ul className="grid gap-3">

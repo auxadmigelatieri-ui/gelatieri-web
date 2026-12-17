@@ -1,32 +1,19 @@
-import { useRef } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, Check, Plus } from 'lucide-react';
+import { Lamina } from '../components/Lamina';
 import { SectionHeading } from '../components/SectionHeading';
-import { EASE, Item, Reveal, Stagger } from '../components/motion';
+import { Item, Reveal, Stagger } from '../components/motion';
 import { FLAVORS, MAX_SAMPLES } from '../data/flavors';
 import { whatsappUrl } from '../content';
 import type { Flavor, SampleItem } from '../types';
 
-function RevealImage({ src, alt }: { src: string; alt: string }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -8% 0px' });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-  return (
-    <motion.div
-      ref={ref}
-      className="relative aspect-[4/5] overflow-hidden bg-cacao"
-      initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-      animate={inView ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
-      transition={{ duration: 1.4, ease: EASE, delay: 0.15 }}
-    >
-      <div className="h-full w-full transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.06]">
-        <motion.img src={src} alt={alt} loading="lazy" style={reduce ? undefined : { y, scale: 1.14 }} className="h-full w-full object-cover" />
-      </div>
-    </motion.div>
-  );
-}
+const LAMINA_ALT: Record<string, string> = {
+  pistache: 'una rama de pistache',
+  vainilla: 'la planta de vainilla',
+  cacao: 'una rama de cacao con sus frutos',
+  fresa: 'una planta de fresa',
+  limon: 'una rama de limonero',
+  avellana: 'una rama de avellano',
+};
 
 interface FlavorsProps {
   kit: SampleItem[];
@@ -45,28 +32,40 @@ export function Flavors({ kit, onToggle, onOpenKit }: FlavorsProps) {
           lead={`Elige hasta ${MAX_SAMPLES} y te enviamos un kit de muestras sin costo. Tenemos más de 35 sabores y desarrollamos recetas a la medida.`}
         />
 
-        <Stagger className="mt-[clamp(64px,8vw,104px)] grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5 xl:grid-cols-6" stagger={0.08}>
+        <Stagger className="mt-[clamp(64px,8vw,104px)] grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" stagger={0.1}>
           {FLAVORS.map((f) => {
             const inKit = kit.some((s) => s.id === f.id);
             return (
-              <Item key={f.id} lift className="card group flex flex-col p-2.5 sm:p-3">
-                <RevealImage src={f.image} alt={`Textura del gelato de ${f.name.toLowerCase()}`} />
-                <div className="flex items-start justify-between gap-2 px-1.5 pt-5">
-                  <div>
-                    <h3 className="t-h3 text-[clamp(1rem,0.9rem+0.4vw,1.25rem)]">{f.name}</h3>
-                    <p className="t-quote mt-1 text-[15px] text-[var(--fg-soft)]">{f.italian}</p>
-                  </div>
-                  <span
-                    aria-hidden
-                    className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-[var(--card-border)]"
-                    style={{ background: f.dot }}
+              <Item key={f.id} lift className="card group flex flex-col p-4 sm:p-6 lg:p-8">
+                <div className="relative aspect-[5/6]">
+                  <Lamina
+                    name={f.lamina}
+                    alt={`Grabado antiguo de ${LAMINA_ALT[f.lamina]}`}
+                    className="absolute inset-0 transition-transform duration-[1600ms] ease-out-expo group-hover:scale-[1.04]"
                   />
+                </div>
+                <div className="mt-6 flex flex-col items-start gap-4 border-t border-[var(--hairline)] pt-6 sm:flex-row sm:items-center sm:gap-5">
+                  <span
+                    className="block h-[60px] w-[60px] shrink-0 overflow-hidden rounded-full border-2 p-[3px] sm:h-[76px] sm:w-[76px]"
+                    style={{ borderColor: f.dot }}
+                  >
+                    <img
+                      src={f.image}
+                      alt={`Textura del gelato de ${f.name.toLowerCase()}`}
+                      loading="lazy"
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  </span>
+                  <div>
+                    <h3 className="t-h3 text-[clamp(1.05rem,0.9rem+0.7vw,1.5rem)]">{f.name}</h3>
+                    <p className="t-quote mt-1 text-[16px] text-[var(--fg-soft)]">{f.italian}</p>
+                  </div>
                 </div>
                 <button
                   type="button"
                   aria-pressed={inKit}
                   onClick={() => onToggle(f)}
-                  className={`mt-5 flex min-h-[42px] items-center justify-center gap-2 border px-2 text-[10.5px] font-semibold tracking-[0.14em] uppercase transition-colors duration-500 ${
+                  className={`mt-6 flex min-h-[46px] w-full items-center justify-center gap-2 border px-2 text-[11.5px] font-semibold tracking-[0.14em] uppercase transition-colors duration-500 ${
                     inKit
                       ? 'border-[var(--btn-bg)] bg-[var(--btn-bg)] text-[var(--btn-fg)]'
                       : 'border-[var(--card-border)] text-[var(--fg)] hover:border-miele'
