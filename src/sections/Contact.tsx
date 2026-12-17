@@ -44,7 +44,7 @@ export function Contact() {
 
   return (
     <section id="contacto" className="surface-dark section-y relative overflow-hidden bg-cacao">
-      <PhotoBackdrop src="tazon-2200.webp" srcSet="tazon-1200.webp 1200w, tazon-2200.webp 2200w" veil={0.6} />
+      <PhotoBackdrop src="contacto-poster.webp" video="contacto" veil={0.62} />
       <div className="container-x relative">
         <SectionHeading
           numeral="VII"

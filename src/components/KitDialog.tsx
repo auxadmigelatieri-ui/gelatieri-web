@@ -73,10 +73,10 @@ export function KitDialog({ open, onClose, kit, onToggle }: KitDialogProps) {
                       onClick={() => onToggle(f)}
                       className={`group relative block w-full text-left transition-opacity disabled:opacity-35 ${on ? '' : 'opacity-80 hover:opacity-100'}`}
                     >
-                      <span className={`relative block aspect-square overflow-hidden border ${on ? 'border-panna' : 'border-transparent'}`}>
-                        <img src={f.image} alt="" className="h-full w-full object-cover" loading="lazy" />
+                      <span className={`relative block aspect-square overflow-hidden border bg-panna p-1.5 ${on ? 'border-miele' : 'border-transparent'}`}>
+                        <img src={f.scoopSmall} alt="" className="h-full w-full object-contain" loading="lazy" />
                         {on && (
-                          <span className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center bg-panna text-cacao">
+                          <span className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center bg-cacao text-panna">
                             <Check aria-hidden className="h-3 w-3" />
                           </span>
                         )}

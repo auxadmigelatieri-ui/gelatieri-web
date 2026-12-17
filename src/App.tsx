@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { MessageCircle } from 'lucide-react';
 import { Intro } from './components/Intro';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
 import { Ribbon } from './components/Ribbon';
 import { Footer } from './components/Footer';
 import { KitDialog } from './components/KitDialog';
@@ -11,7 +10,9 @@ import { QuoteDialog } from './components/QuoteDialog';
 import { EASE } from './components/motion';
 import { Story } from './sections/Story';
 import { Services } from './sections/Services';
-import { Opening } from './sections/Opening';
+import { HeroFilm } from './sections/HeroFilm';
+import { Craft } from './sections/Craft';
+import { Why } from './sections/Why';
 import { Flavors } from './sections/Flavors';
 import { Clients } from './sections/Clients';
 import { Quote } from './sections/Quote';
@@ -105,11 +106,12 @@ export default function App() {
       />
 
       <main>
-        <Hero play={heroPlay} onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
+        <HeroFilm play={heroPlay} onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
         <Ribbon items={HERO.benefits} />
         <Story />
+        <Craft onOpenKit={() => setKitOpen(true)} />
         <Services onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
-        <Opening />
+        <Why />
         <Flavors kit={kit} onToggle={toggleFlavor} onOpenKit={() => setKitOpen(true)} />
         <Clients />
         <Quote />
