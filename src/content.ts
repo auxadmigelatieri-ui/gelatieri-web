@@ -22,6 +22,7 @@ export const NAV = [
 export const HERO = {
   tagline: 'Gelato artesanal, listo para tu negocio.',
   text: 'Elaboramos helado con recetas italianas e ingredientes naturales. Surtimos a restaurantes, hoteles y cadenas, y fabricamos helado con tu propia marca.',
+  film: 'Elaboramos helado con recetas italianas e\u00a0ingredientes naturales. Llevamos 20 años perfeccionando el arte del gelato.',
   benefits: [
     'Ingredientes 100 % naturales',
     'Sin grasas vegetales',
@@ -41,14 +42,15 @@ export const STORY = {
   kicker: 'Cómo empezó',
   title: 'De una fábrica a cerca de 200 clientes',
   statement:
-    'En 2006, casi todos los restaurantes de la Ciudad de México servían helado lleno de aire, con saborizantes y grasas vegetales. Abrimos una fábrica para hacer lo contrario.',
+    'El postre es lo último que se prueba en una comida y lo que más se recuerda. Por eso, desde 2006, hacemos helado para quienes cuidan cada detalle de su cocina.',
   body: [
-    'Trabajamos con el método del gelato. Lo producimos en Azcapotzalco y lo entregamos en frío, listo para servir, en restaurantes, hoteles, cafeterías y marcas de todo el país.',
+    'Gelatieri nació de un grupo de empresarios y diseñadores mexicanos con una meta clara: producir el mejor helado tipo italiano hecho en México. Unimos la tradición heladera más clásica con técnicas modernas de producción, y nunca dejamos de experimentar.',
+    'Hoy nuestro gelato llega a restaurantes, hoteles, cafeterías y marcas de todo el país. Queremos que la cocina mexicana se encuentre con lo mejor de la tradición del helado, y que cada cliente lo disfrute con todos los sentidos.',
   ],
   stats: [
     { value: 20, label: 'Años elaborando gelato', suffix: '' },
     { value: 200, prefix: '~', label: 'Clientes activos en México' },
-    { value: 35, suffix: '+', label: 'Sabores en catálogo' },
+    { value: 60, suffix: '+', label: 'Sabores en catálogo' },
     { value: 100000, suffix: ' L', label: 'Capacidad mensual en dos plantas' },
   ],
   values: [
@@ -71,25 +73,16 @@ export const STORY = {
   ],
 } as const;
 
-/** Scenes of the opening film, Torra style: the first plays inside the title, the next rise over it. */
-export const CHAPTERS = [
-  { video: 'hero', label: 'Mantecado', title: ['Poco', 'aire.'], text: 'La mantecadora trabaja despacio para que el helado salga denso, no inflado.' },
-  { video: 'cap-mezcla', label: 'Mezcla', title: ['Mezcla', 'lenta.'], text: 'Leche fresca, cacao y fruta de verdad, integrados a mano antes de mantecar.' },
-  { video: 'cap-textura', label: 'Textura', title: ['Textura', 'densa.'], text: 'Se distingue al primer bocado. Así llega a tu cocina, lista para servir.' },
-] as const;
-
 /** Archive strip (Babbi): our own factory photos in a cacao duotone */
 export const ARCHIVE = [
-  { src: 'C0059_2', alt: 'Vainilla saliendo de la mantecadora' },
-  { src: 'camara', alt: 'Charolas de helado en la cámara de frío' },
-  { src: 'C0041_3', alt: 'Base de leche vertida en la olla' },
-  { src: 'C0062_2', alt: 'Helado alisado a mano en la charola' },
+  { src: 'fachada', alt: 'Fachada de Gelatieri, la fábrica del helado, de noche' },
+  { src: 'maquinas', alt: 'Mantecadoras italianas alineadas en la fábrica' },
+  { src: 'ventana', alt: 'Heladeros trabajando en la fábrica, vistos desde el ventanal' },
   { src: 'pesado', alt: 'Ingredientes pesados a mano' },
-  { src: 'C0045_2', alt: 'Gelato recién mantecado' },
-  { src: 'C0027_2', alt: 'Fruta roja vertida en la mezcla' },
-  { src: 'maquina', alt: 'Mantecadora en la fábrica de Azcapotzalco' },
-  { src: 'C0063_2', alt: 'Chocolate integrado a mano' },
-  { src: 'C0042_3', alt: 'Frambuesas en la base de leche' },
+  { src: 'C0041_3', alt: 'Base de leche vertida en la olla' },
+  { src: 'mantecado', alt: 'Helado saliendo de la mantecadora' },
+  { src: 'camara', alt: 'Charolas de helado en la cámara de frío' },
+  { src: 'copa', alt: 'Bola de helado servida en copa' },
 ] as const;
 
 /** Lucciano's "maestro" band: textures that change on their own */
@@ -103,50 +96,6 @@ export const TEXTURES = [
   { src: 'textura-mango', caption: 'Pulpa de fruta' },
   { src: 'textura-crema', caption: 'Leche y crema frescas' },
   { src: 'textura-cinta', caption: 'Recién salido de la mantecadora' },
-] as const;
-
-/** Torra "Lote" section: what defines us, each with photos that drift past */
-export const REASONS = [
-  {
-    label: 'Ingredientes',
-    title: ['Ingredientes', 'de verdad.'],
-    text: 'Leche fresca, fruta de temporada y pastas importadas de Italia. Sin grasas vegetales ni colorantes.',
-    photos: [
-      { src: 'textura-frutos.webp', caption: 'Fruta entera' },
-      { src: 'pesado-900.webp', caption: 'Pesado a mano' },
-      { src: 'textura-crema.webp', caption: 'Leche y crema' },
-    ],
-  },
-  {
-    label: 'Constancia',
-    title: ['El mismo helado,', 'cada vez.'],
-    text: 'Misma fórmula y mismo control en cada lote. El helado que pruebas hoy es el que recibes siempre.',
-    photos: [
-      { src: 'textura-cinta.webp', caption: 'Mantecado lento' },
-      { src: 'maquina-1200.webp', caption: 'Planta Azcapotzalco' },
-      { src: 'textura-vainilla.webp', caption: 'Control por lote' },
-    ],
-  },
-  {
-    label: 'Servicio',
-    title: ['Al ritmo', 'de tu cocina.'],
-    text: 'Cumplimos horarios, cuidamos la cadena de frío y nos ajustamos a tu volumen.',
-    photos: [
-      { src: 'camara-1800.webp', caption: 'Cámara de frío' },
-      { src: 'textura-cafe.webp', caption: 'Listo para servir' },
-      { src: 'tazon-1200.webp', caption: 'Entrega en frío' },
-    ],
-  },
-  {
-    label: 'Origen',
-    title: ['Técnica italiana,', 'fruta mexicana.'],
-    text: 'Recetas de la tradición heladera italiana con fruta de productores locales.',
-    photos: [
-      { src: 'textura-extraccion.webp', caption: 'Método del gelato' },
-      { src: 'textura-mango.webp', caption: 'Fruta de temporada' },
-      { src: 'vainilla-1200.webp', caption: 'Vainilla en vaina' },
-    ],
-  },
 ] as const;
 
 export const PRODUCT_LINES = [

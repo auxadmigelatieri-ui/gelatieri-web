@@ -4,6 +4,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { EASE, Frame, Reveal } from '../components/motion';
 import { whatsappUrl } from '../content';
+import { PrivacyNote } from '../components/PrivacyNote';
 
 const BUSINESS = [
   { id: 'restaurante', label: 'Restaurante u hotel' },
@@ -239,6 +240,7 @@ export function Quote() {
                   <p className="text-center text-[12px] leading-relaxed text-panna-soft">
                     Precios de referencia. El precio final depende de la fórmula y de los ingredientes de temporada.
                   </p>
+                  <PrivacyNote className="-mt-3 text-center" />
                 </form>
               </Frame>
             </div>

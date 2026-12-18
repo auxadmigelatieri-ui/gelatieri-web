@@ -4,6 +4,7 @@ import { PhotoBackdrop } from '../components/PhotoBackdrop';
 import { SectionHeading } from '../components/SectionHeading';
 import { Item, Reveal, Stagger } from '../components/motion';
 import { CONTACT, whatsappUrl } from '../content';
+import { PrivacyNote } from '../components/PrivacyNote';
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   'Norte 79 B 117, Un Hogar Para Cada Trabajador, Azcapotzalco, 02060 Ciudad de México',
@@ -115,6 +116,7 @@ export function Contact() {
                   {sent ? 'Mensaje preparado en WhatsApp' : 'Enviar mensaje'}
                   {sent ? null : <ArrowRight aria-hidden />}
                 </button>
+                <PrivacyNote className="-mt-3" />
               </form>
             </div>
           </Reveal>

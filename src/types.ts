@@ -2,9 +2,9 @@ export interface Flavor {
   id: string;
   name: string;
   italian: string;
-  /** Colour of the gelato itself: tints the brushstroke and the kit dot */
+  /** Soft shade of the gelato: the disc behind the scoop in the flavour carousel */
   color: string;
-  /** Overhead scoop with transparent background, public/images/sabores */
+  /** Overhead scoop with its ingredients on a transparent background, public/images/sabores */
   scoop: string;
   scoopSmall: string;
   description: string;

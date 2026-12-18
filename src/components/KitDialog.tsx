@@ -4,6 +4,7 @@ import { Dialog } from './Dialog';
 import { FLAVORS, MAX_SAMPLES } from '../data/flavors';
 import { whatsappUrl } from '../content';
 import type { Flavor, SampleItem } from '../types';
+import { PrivacyNote } from './PrivacyNote';
 
 interface KitDialogProps {
   open: boolean;
@@ -118,6 +119,7 @@ export function KitDialog({ open, onClose, kit, onToggle }: KitDialogProps) {
               <ArrowRight aria-hidden />
             </button>
             <p className="t-small text-[13px]">Muestras sin costo para restaurantes, hoteles y proyectos de maquila establecidos.</p>
+            <PrivacyNote />
           </div>
         </form>
       )}

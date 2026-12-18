@@ -13,7 +13,7 @@
 
   --font-display: "EB Garamond", "Adobe Garamond Pro", Garamond, Georgia, "Times New Roman", serif;
   --font-sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-  --font-label: "Alegreya Sans", "Libre Franklin", Arial, sans-serif;
+  --font-label: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
@@ -129,13 +129,13 @@
 
 @layer base {
 html {
-  background: var(--color-cacao);
+  background: var(--color-panna);
   -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
-  background: var(--color-cacao);
-  color: var(--color-panna);
+  background: var(--color-panna);
+  color: var(--color-cacao);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.55;
@@ -176,8 +176,7 @@ html.intro-lock body {
   line-height: 1.02;
   text-wrap: balance;
 }
-.t-display em,
-.t-lead em { font-style: italic; }
+em, i { font-style: normal; }
 .t-h1 { font-size: clamp(3rem, 1.6rem + 6vw, 7.2rem); }
 .t-h2 { font-size: clamp(2.4rem, 1.45rem + 3.6vw, 4.4rem); }
 .t-h3 {
@@ -212,7 +211,6 @@ html.intro-lock body {
 }
 .t-quote {
   font-family: var(--font-display);
-  font-style: italic;
   font-weight: 400;
   line-height: 1.25;
 }
@@ -477,19 +475,6 @@ select.input option { color: #241a14; }
   border-top-right-radius: 50% var(--arch);
 }
 
-/* ---------- flavours: brushstroke tinted by the gelato colour ---------- */
-.brush {
-  -webkit-mask: var(--brush) center / 100% 100% no-repeat;
-  mask: var(--brush) center / 100% 100% no-repeat;
-}
-@keyframes scoop-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.scoop-float { animation: scoop-float 5.5s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .scoop-float { animation: none; }
-}
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 

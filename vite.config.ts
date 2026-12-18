@@ -7,6 +7,15 @@ export default defineConfig(() => {
   return {
     base: '/gelatieri-web/',
     plugins: [react(), tailwindcss()],
+    build: {
+      rollupOptions: {
+        // two pages: the site and the privacy notice
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          privacidad: path.resolve(__dirname, 'aviso-de-privacidad/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

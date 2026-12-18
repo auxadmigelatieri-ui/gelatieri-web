@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Dialog } from './Dialog';
 import { whatsappUrl } from '../content';
+import { PrivacyNote } from './PrivacyNote';
 
 const TYPES = ['Suministro para restaurante u hotel', 'Maquila o marca propia', 'Desarrollo de sabor exclusivo'];
 const VOLUMES = ['50 a 100 L al mes', '100 a 500 L al mes', '500 a 1,500 L al mes', 'Más de 1,500 L al mes'];
@@ -86,10 +87,13 @@ export function QuoteDialog({ open, onClose }: { open: boolean; onClose: () => v
               placeholder="Sabores, presentaciones, número de sucursales…"
             />
           </label>
-          <button type="submit" className="btn btn-solid w-full sm:col-span-2 sm:w-auto sm:justify-self-start">
-            Enviar por WhatsApp
-            <ArrowRight aria-hidden />
-          </button>
+          <div className="grid gap-4 sm:col-span-2">
+            <button type="submit" className="btn btn-solid w-full sm:w-auto sm:justify-self-start">
+              Enviar por WhatsApp
+              <ArrowRight aria-hidden />
+            </button>
+            <PrivacyNote />
+          </div>
         </form>
       )}
     </Dialog>

@@ -54,7 +54,7 @@ export function Header({ kitCount, onOpenKit, onOpenQuote, logoVisible }: Header
       >
         <div
           className={`transition-[background-color,border-color] duration-700 ${
-            solid ? 'border-b border-[var(--line-soft)] bg-cacao' : 'border-b border-transparent bg-transparent'
+            'border-b border-[var(--line-soft)] bg-cacao'
           }`}
         >
           <div

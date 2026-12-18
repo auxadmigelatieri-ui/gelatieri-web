@@ -17,7 +17,7 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
           onClick={onToggle}
           className="group flex w-full items-center justify-between gap-8 px-6 py-6 text-left sm:px-8 sm:py-7"
         >
-          <span className="font-display text-[clamp(1.3rem,1.05rem+0.8vw,1.75rem)] leading-snug font-medium transition-colors duration-500 group-hover:text-panna">
+          <span className="font-display text-[clamp(1.3rem,1.05rem+0.8vw,1.75rem)] leading-snug font-medium transition-colors duration-500 group-hover:text-[var(--fg-soft)]">
             {q}
           </span>
           <span aria-hidden className="relative block h-4 w-4 shrink-0">
@@ -53,7 +53,7 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="preguntas" className="surface-dark section-y relative overflow-hidden bg-cacao">
+    <section id="preguntas" className="surface-light section-y relative overflow-hidden border-t border-[var(--hairline)] bg-panna">
       <div className="container-x relative">
         <SectionHeading numeral="VI" label="Preguntas" title={['Preguntas', 'frecuentes']} />
         <Reveal className="mx-auto mt-[clamp(56px,7vw,96px)] max-w-[880px]" y={32}>

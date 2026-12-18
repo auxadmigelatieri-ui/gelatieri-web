@@ -7,9 +7,9 @@ import { useMediaQuery } from '../lib/useMediaQuery';
 
 const base = import.meta.env.BASE_URL;
 const LINE_PHOTOS = {
-  premium: { src: 'vainilla-1200.webp', alt: 'Vainilla en vaina sobre el gelato de la línea Premium' },
-  comercial: { src: 'textura-cafe.webp', alt: 'Charola de gelato con variegato de chocolate' },
-  industrial: { src: 'camara-1800.webp', alt: 'Charolas de helado en la cámara de frío de la planta' },
+  premium: { src: 'linea-premium.webp', alt: 'Gelato de vainilla con semilla de vaina, recién mantecado en su basqueta' },
+  comercial: { src: 'linea-comercial.webp', alt: 'Basquetas de helado en la cámara de frío' },
+  industrial: { src: 'linea-industrial.webp', alt: 'Cubetas de helado de fresa listas para entrega' },
 } as const;
 // Lucciano's news: three columns, each a step lower than the last, drifting at their own pace
 const STEP = [0, 96, 192];
@@ -28,25 +28,9 @@ export function Services({ onOpenQuote, onOpenKit }: ServicesProps) {
   const act = (action: string) => (action === 'samples' ? onOpenKit : onOpenQuote);
 
   return (
-    <section id="servicios" className="surface-light relative overflow-hidden bg-crema pt-[clamp(96px,9vw,160px)]">
-      {/* marquee title, like the NEWS! band */}
-      <div aria-hidden className="overflow-hidden border-y border-[var(--hairline)] py-4">
-        <div className={`flex w-max ${reduce ? '' : 'marquee-track'}`}>
-          {[0, 1].map((k) => (
-            <span key={k} className="flex shrink-0 items-center">
-              {['Premium', 'Comercial', 'Industrial', 'Maquila', 'Suministro'].map((w, i) => (
-                <span key={w} className="t-display flex items-center text-[clamp(2.2rem,1.4rem+2.6vw,4rem)] whitespace-nowrap">
-                  <span className="px-8">{i % 2 ? <em>{w}</em> : w}</span>
-                  <span className="h-[7px] w-[7px] rotate-45 bg-miele" />
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-
+    <section id="servicios" className="surface-light relative overflow-hidden border-t border-[var(--hairline)] bg-panna pt-[clamp(96px,9vw,160px)]">
       <div className="container-x">
-        <header className="grid gap-8 pt-[clamp(56px,6vw,96px)] lg:grid-cols-12">
+        <header className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Reveal y={12}>
               <p className="t-label">Nuestros servicios</p>

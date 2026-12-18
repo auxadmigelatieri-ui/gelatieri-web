@@ -12,8 +12,8 @@ export function Story() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const colA = useTransform(scrollYProgress, [0, 1], ['4%', '-16%']);
-  const colB = useTransform(scrollYProgress, [0, 1], ['-2%', '-34%']);
+  const colA = useTransform(scrollYProgress, [0, 1], ['4%', '-12%']);
+  const colB = useTransform(scrollYProgress, [0, 1], ['-2%', '-26%']);
   const left = ARCHIVE.filter((_, i) => i % 2 === 0);
   const right = ARCHIVE.filter((_, i) => i % 2 === 1);
 
@@ -29,7 +29,7 @@ export function Story() {
       </div>
 
       <div ref={ref} className="container-x grid gap-14 pt-16 pb-[clamp(96px,10vw,160px)] lg:grid-cols-12 lg:gap-10 lg:pt-0 lg:pb-0">
-        <div className="relative hidden h-[150vh] overflow-hidden lg:col-span-6 lg:block">
+        <div className="relative hidden h-[135vh] overflow-hidden lg:col-span-6 lg:block">
           <div className="grid h-full grid-cols-2 gap-4">
             <motion.ul className="grid content-start gap-4 pt-[12vh]" style={reduce ? undefined : { y: colA }}>
               {left.map((a) => (
@@ -56,16 +56,9 @@ export function Story() {
               <p className="t-label">Nuestra historia</p>
             </Reveal>
             <Reveal y={24} delay={0.06}>
-              <h2 className="t-display t-h2 mt-6">
-                Una historia <em>dulce</em>
-                <br />
-                desde 2006
-              </h2>
+              <h2 className="t-display mt-6 text-[clamp(1.9rem,1.3rem+1.8vw,3rem)] leading-[1.12]">{STORY.statement}</h2>
             </Reveal>
             <DrawRule className="mt-8 origin-left" delay={0.2} />
-            <Reveal delay={0.12}>
-              <p className="t-lead mt-8">{STORY.statement}</p>
-            </Reveal>
             {STORY.body.map((p, i) => (
               <Reveal key={i} delay={0.18}>
                 <p className="t-body mt-6 max-w-[52ch]">{p}</p>

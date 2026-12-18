@@ -11,7 +11,6 @@ import { EASE } from './components/motion';
 import { Story } from './sections/Story';
 import { Services } from './sections/Services';
 import { HeroFilm } from './sections/HeroFilm';
-import { Craft } from './sections/Craft';
 import { Why } from './sections/Why';
 import { Flavors } from './sections/Flavors';
 import { Clients } from './sections/Clients';
@@ -106,10 +105,9 @@ export default function App() {
       />
 
       <main>
-        <HeroFilm play={heroPlay} onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
+        <HeroFilm play={heroPlay} />
         <Ribbon items={HERO.benefits} />
         <Story />
-        <Craft onOpenKit={() => setKitOpen(true)} />
         <Services onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
         <Why />
         <Flavors kit={kit} onToggle={toggleFlavor} onOpenKit={() => setKitOpen(true)} />

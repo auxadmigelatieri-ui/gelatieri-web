@@ -6,7 +6,7 @@ import { STORY } from '../content';
 export function Clients() {
   return (
     <section id="clientes" className="surface-dark relative overflow-hidden bg-panna">
-      <PhotoBackdrop src="camara-1800.webp" veil={0.68} />
+      <PhotoBackdrop src="clientes-1800.webp" veil={0.68} />
       <div className="container-x section-y relative">
         <SectionHeading
           numeral="IV"
