@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useInView, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useInlineVideo } from '../lib/useInlineVideo';
 
 const base = import.meta.env.BASE_URL;
 
@@ -25,12 +26,7 @@ export function PhotoBackdrop({
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const near = useInView(ref, { margin: '200px 0px 200px 0px' });
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v || reduce) return;
-    if (near) v.play().catch(() => {});
-    else v.pause();
-  }, [near, reduce]);
+  useInlineVideo(videoRef, near && !reduce);
   const enter = useScroll({ target: ref, offset: ['start end', 'start 0.25'] });
   const through = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const side = useTransform(enter.scrollYProgress, [0, 1], [5, 0]);
@@ -48,6 +44,7 @@ export function PhotoBackdrop({
             muted
             loop
             playsInline
+            disablePictureInPicture
             preload="none"
             className="h-full w-full object-cover"
             style={{ y, scale: 1.16, objectPosition: position }}

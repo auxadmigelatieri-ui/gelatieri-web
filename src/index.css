@@ -511,3 +511,11 @@ select.input option { color: #241a14; }
 .hero-film-veil {
   background: linear-gradient(to top, rgb(62 36 22 / 0.86), rgb(62 36 22 / 0.3) 46%, rgb(62 36 22 / 0.18));
 }
+
+/* ---------- background loops: never show the phone's own play button ---------- */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}

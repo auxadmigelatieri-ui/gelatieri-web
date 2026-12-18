@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { HERO } from '../content';
 import { EASE } from '../components/motion';
+import { useInlineVideo } from '../lib/useInlineVideo';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
 const base = import.meta.env.BASE_URL;
@@ -17,6 +18,8 @@ export function HeroFilm({ play }: { play: boolean }) {
   const reduce = useReducedMotion();
   const wide = useMediaQuery('(min-width: 768px)');
   const ref = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useInlineVideo(videoRef, !reduce);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
   // growth of the film window: from a small box between the words to full bleed
@@ -42,7 +45,19 @@ export function HeroFilm({ play }: { play: boolean }) {
         {/* film */}
         <motion.div className="absolute inset-0 overflow-hidden bg-cacao" style={{ clipPath }}>
           <motion.div className="absolute inset-0" style={{ scale: filmScale }}>
-            <video className="h-full w-full object-cover" src={VIDEO} poster={POSTER} muted loop playsInline autoPlay preload="auto" aria-hidden />
+            <video
+              ref={videoRef}
+              className="h-full w-full object-cover"
+              src={VIDEO}
+              poster={POSTER}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="auto"
+              disablePictureInPicture
+              aria-hidden
+            />
           </motion.div>
           <motion.div aria-hidden className="hero-film-veil absolute inset-0" style={{ opacity: veil }} />
         </motion.div>
