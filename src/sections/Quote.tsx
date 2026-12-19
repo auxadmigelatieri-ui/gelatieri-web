@@ -15,9 +15,9 @@ const BUSINESS = [
 ] as const;
 
 const LINES: readonly { id: LineId; label: string; note: string }[] = [
-  { id: 'industrial', label: 'Industrial', note: 'Alto volumen, precio competitivo' },
-  { id: 'comercial', label: 'Comercial', note: 'Equilibrio entre calidad y costo' },
   { id: 'premium', label: 'Premium', note: 'Ingredientes importados de Italia' },
+  { id: 'comercial', label: 'Comercial', note: 'Equilibrio entre calidad y costo' },
+  { id: 'industrial', label: 'Industrial', note: 'Alto volumen, precio competitivo' },
 ];
 
 interface Pack {

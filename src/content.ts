@@ -14,8 +14,8 @@ export function whatsappUrl(text?: string) {
 export const NAV = [
   { id: 'historia', label: 'Historia' },
   { id: 'servicios', label: 'Servicios' },
-  { id: 'sabores', label: 'Sabores' },
   { id: 'por-que', label: 'Por qué Gelatieri' },
+  { id: 'sabores', label: 'Sabores' },
   { id: 'contacto', label: 'Contacto' },
 ] as const;
 
