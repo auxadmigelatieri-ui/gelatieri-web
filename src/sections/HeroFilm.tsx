@@ -6,8 +6,8 @@ import { useInlineVideo } from '../lib/useInlineVideo';
 import { useMediaQuery } from '../lib/useMediaQuery';
 
 const base = import.meta.env.BASE_URL;
-const VIDEO = `${base}videos/hero.mp4`;
-const POSTER = `${base}videos/hero.jpg`;
+const VIDEO = `${base}videos/portada.mp4`;
+const POSTER = `${base}videos/portada.jpg`;
 
 // Scroll map of the pinned film (0 → 1 over the section):
 //   0.00–0.45  the small film between the words grows to fill the screen
@@ -59,6 +59,8 @@ export function HeroFilm({ play }: { play: boolean }) {
               aria-hidden
             />
           </motion.div>
+          {/* the edit's film grain, kept out of the video file so it stays light */}
+          <div aria-hidden className="film-grain" />
           <motion.div aria-hidden className="hero-film-veil absolute inset-0" style={{ opacity: veil }} />
         </motion.div>
 

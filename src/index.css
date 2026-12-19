@@ -511,6 +511,30 @@ select.input option { color: #241a14; }
 .hero-film-veil {
   background: linear-gradient(to top, rgb(62 36 22 / 0.86), rgb(62 36 22 / 0.3) 46%, rgb(62 36 22 / 0.18));
 }
+/* moving film grain over the opening film (the compression smooths out the grain of the edit) */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.film-grain::before {
+  content: '';
+  position: absolute;
+  inset: -192px;
+  background: url('./assets/grano.png') repeat;
+  background-size: 192px 192px;
+  animation: film-grain 0.5s steps(1) infinite;
+  will-change: transform;
+}
+@keyframes film-grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-61px, 37px); }
+  33% { transform: translate(83px, -112px); }
+  50% { transform: translate(-129px, -46px); }
+  67% { transform: translate(24px, 141px); }
+  83% { transform: translate(117px, 68px); }
+}
 
 /* ---------- background loops: never show the phone's own play button ---------- */
 video::-webkit-media-controls,
