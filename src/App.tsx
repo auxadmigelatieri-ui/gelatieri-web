@@ -10,6 +10,7 @@ import { QuoteDialog } from './components/QuoteDialog';
 import { EASE } from './components/motion';
 import { Story } from './sections/Story';
 import { Services } from './sections/Services';
+import { Supply } from './sections/Supply';
 import { HeroFilm } from './sections/HeroFilm';
 import { Why } from './sections/Why';
 import { Flavors } from './sections/Flavors';
@@ -109,8 +110,9 @@ export default function App() {
         <Ribbon items={HERO.benefits} />
         <Story />
         <Services onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
-        <Why />
         <Flavors kit={kit} onToggle={toggleFlavor} onOpenKit={() => setKitOpen(true)} />
+        <Supply onOpenQuote={() => setQuoteOpen(true)} onOpenKit={() => setKitOpen(true)} />
+        <Why />
         <Clients />
         <Quote />
         <Faq />

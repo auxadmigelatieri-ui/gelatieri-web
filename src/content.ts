@@ -1,7 +1,7 @@
 export const CONTACT = {
   whatsapp: '525530491823',
   phoneDisplay: '+52 55 3049 1823',
-  emails: ['cliente@gelatieri.com', 'rodolfo@gelatieri.com'],
+  emails: ['cliente@gelatieri.com'],
   addressLines: ['Norte 79 B No. 117, Col. Un Hogar Para Cada Trabajador', 'Azcapotzalco, C.P. 02060, Ciudad de México'],
   hours: 'Lunes a viernes, 8:00 a 17:30 h',
 } as const;
@@ -14,8 +14,8 @@ export function whatsappUrl(text?: string) {
 export const NAV = [
   { id: 'historia', label: 'Historia' },
   { id: 'servicios', label: 'Servicios' },
-  { id: 'por-que', label: 'Por qué Gelatieri' },
   { id: 'sabores', label: 'Sabores' },
+  { id: 'por-que', label: 'Por qué Gelatieri' },
   { id: 'contacto', label: 'Contacto' },
 ] as const;
 
@@ -157,8 +157,8 @@ export const SERVICES = [
 
 export const FAQS = [
   {
-    q: '¿Cuál es el pedido mínimo?',
-    a: 'Para restaurantes y cafeterías en la Ciudad de México, dos cubetas (de 8 a 10 litros), con sabores combinados. Para maquila o marca propia empezamos con lotes de prueba desde 50 litros.',
+    q: '¿Cuál es el pedido mínimo para entrega a domicilio?',
+    a: 'De 8 a 10 litros por entrega, y puedes combinar sabores.',
   },
   {
     q: '¿Cómo llega el helado en buenas condiciones?',
