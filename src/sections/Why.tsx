@@ -20,7 +20,7 @@ export function Why() {
           {STORY.values.map((v, i) => {
             const Icon = VALUE_ICONS[i];
             return (
-              <Item key={v.title} lift className="card flex flex-col p-7 lg:p-8">
+              <Item key={v.title} lift className="card surface-dark flex flex-col bg-cacao p-7 lg:p-8">
                 <Item y={14}>
                   <span className="icon-box">
                     <Icon aria-hidden />
